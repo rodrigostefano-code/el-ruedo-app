@@ -1,0 +1,28 @@
+<ion-content class="fondo-oscuro">
+  <div class="login-container">
+    <div class="logo-container">
+      <img src="assets/logo-elruedo.png" class="logo-image" />
+    </div>
+
+    <div class="welcome-container">
+      <p class="welcome-text">BIENVENIDOS AL<br>RUEDO RESTOBAR</p>
+    </div>
+
+    <div class="form-container">
+      <p class="label">CORREO ELECTRÓNICO:</p>
+      <input type="email" class="custom-input" placeholder="ejemplo@elruedo.com" [(ngModel)]="email" />
+
+      <p class="label">CONTRASEÑA:</p>
+      <input type="password" class="custom-input" placeholder="******" [(ngModel)]="password" />
+
+      <div class="error-box" *ngIf="mensajeError">
+        <p class="error-text">{{ mensajeError }}</p>
+      </div>
+
+      <button class="login-button" [disabled]="loading" (click)="handleLogin()">
+        <ion-spinner *ngIf="loading" name="crescent" color="dark"></ion-spinner>
+        <span *ngIf="!loading">ACCEDER</span>
+      </button>
+    </div>
+  </div>
+</ion-content>

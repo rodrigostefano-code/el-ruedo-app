@@ -1,0 +1,69 @@
+<ion-header class="ion-no-border">
+  <div class="top-nav-bar">
+    
+    <div class="user-profile">
+      <div class="avatar-ring-small">
+        <div class="avatar-inner-small notranslate" translate="no">{{ inicialUsuario }}</div>
+      </div>
+      <div class="user-details">
+        <span class="user-name notranslate" translate="no">{{ cocineroNombre }}</span>
+        <span class="user-role"><ion-icon name="flame" style="color:#ff4444;"></ion-icon> KDS EL RUEDO</span>
+      </div>
+    </div>
+
+    <ion-button fill="clear" class="btn-salir-luxury" (click)="salir()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon> SALIR
+    </ion-button>
+
+  </div>
+</ion-header>
+
+<ion-content class="kitchen-fondo ion-padding">
+
+  <div class="empty-state-container" *ngIf="!pedidos || pedidos.length === 0">
+    <div class="radar-circle">
+      <ion-icon name="restaurant-outline" class="pulse-icon"></ion-icon>
+    </div>
+    <h2 class="empty-title">Cocina Limpia</h2>
+    <p class="empty-subtitle">Esperando nuevas comandas de los mozos...</p>
+  </div>
+
+  <div class="kds-grid" *ngIf="pedidos && pedidos.length > 0">
+    
+    <div class="comanda-card" *ngFor="let pedido of pedidos">
+      <div class="comanda-header">
+        <div class="mesa-badge">MESA {{ pedido.mesa }}</div>
+        <div class="time-badge">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>{{ pedido.hora }}</span>
+        </div>
+      </div>
+
+      <div class="mozo-solicita-badge">
+        <ion-icon name="person-circle-outline"></ion-icon> 
+        <span style="color:#888; font-size:11px; margin-right:4px;">Mozo:</span> 
+        <span class="notranslate" translate="no">{{ pedido.mozoNombre || 'Barra' }}</span>
+      </div>
+
+      <div class="comanda-nota" *ngIf="pedido.nota">
+        <ion-icon name="alert-circle"></ion-icon> OJO: {{ pedido.nota }}
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="comanda-items">
+        <div class="item-row" *ngFor="let item of pedido.items">
+          <span class="item-qty">{{ item.cant }}x</span>
+          <span class="item-name notranslate" translate="no">{{ item.nombre }}</span>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="btn-listo" (click)="marcarListo(pedido)">
+        <ion-icon name="checkmark-done-circle" slot="start"></ion-icon>
+        MARCAR COMO LISTO
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

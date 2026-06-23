@@ -1,0 +1,20 @@
+.barra-ruedo {
+  /* 1. Fondo negro de la barra */
+  --background: #0a0a0a; 
+  
+  /* 2. Color Gris para los iconos NO seleccionados */
+  --color: #666666; 
+  
+  /* 3. Color Dorado Ruedo para el icono ACTIVO */
+  --color-selected: #d4af37; 
+  
+  /* Borde superior sutil para separar del contenido */
+  border-top: 1px solid #222; 
+  padding-bottom: 5px; /* Da un respiro al texto inferior */
+
+  ion-tab-button {
+    /* Opcional: Hacer un poco más gruesa la fuente */
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+}

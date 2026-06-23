@@ -1,0 +1,80 @@
+<ion-content class="fondo-oscuro">
+  
+  <div class="header">
+    <div style="width: 30px;"></div>
+    <img src="assets/logo-elruedo.png" class="logo-image" />
+    <button class="logout-icon-btn" (click)="handleLogout()">
+      <ion-icon name="log-out-outline" class="icon-gold"></ion-icon>
+    </button>
+  </div>
+
+  <p class="subtitle">PANEL DE CONTROL - SEDE COMAS</p>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner color="warning" name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="scroll-content">
+    
+    <div class="stats-horizontal-scroll">
+      
+      <div class="stat-mini-card">
+        <ion-icon name="wallet-outline" class="icon-gold"></ion-icon>
+        <span class="stat-mini-label">Venta del Día</span>
+        <span class="stat-mini-value">S/ {{ ingresosHoy.toFixed(2) }}</span>
+      </div>
+
+      <div class="stat-mini-card">
+        <ion-icon name="trending-up-outline" class="icon-green"></ion-icon>
+        <span class="stat-mini-label">Ganancia Neta</span>
+        <span class="stat-mini-value green-text">S/ {{ gananciaNeta.toFixed(2) }}</span>
+      </div>
+
+      <div class="stat-mini-card">
+        <ion-icon name="checkmark-done-outline" class="icon-blue"></ion-icon>
+        <span class="stat-mini-label">Concretados</span>
+        <span class="stat-mini-value">{{ pedidosConcretados }} Pedidos</span>
+      </div>
+
+      <div class="stat-mini-card">
+        <ion-icon name="calculator-outline" class="icon-orange"></ion-icon>
+        <span class="stat-mini-label">Ticket Promedio</span>
+        <span class="stat-mini-value">S/ {{ ticketPromedio.toFixed(2) }}</span>
+      </div>
+
+    </div>
+
+    <div class="kpi-container">
+      <div class="kpi-card">
+        <div class="kpi-header-row">
+          <span class="kpi-title">TOTAL CAJA HOY</span>
+          <ion-icon name="cash-outline" class="icon-green kpi-icon"></ion-icon>
+        </div>
+        <span class="kpi-value">S/ {{ ingresosHoy.toFixed(2) }}</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header-row">
+          <span class="kpi-title">MESAS EN SERVICIO</span>
+          <ion-icon name="restaurant-outline" class="icon-gold kpi-icon"></ion-icon>
+        </div>
+        <span class="kpi-value">{{ mesasActivas }} Activas</span>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <span class="chart-title">RENDIMIENTO DE VENTAS DE LA SEMANA</span>
+      <div class="chart-wrapper">
+        <canvas #lineChart></canvas>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <ion-icon name="information-circle-outline" class="info-icon"></ion-icon>
+      <span class="info-text">Los datos se actualizan en tiempo real según la caja de hoy.</span>
+    </div>
+
+    <div style="height: 40px;"></div>
+  </div>
+
+</ion-content>

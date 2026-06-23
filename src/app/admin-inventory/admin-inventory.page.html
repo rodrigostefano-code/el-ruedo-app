@@ -1,0 +1,82 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #0a0a0a;">
+    
+    <ion-title style="color: #fff; font-weight: 900; font-size: 18px; padding-left: 10px;">
+      KARDEX
+      <div style="color: #d4af37; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;">Control de Stock Real</div>
+    </ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirModal()" style="color: #d4af37; font-size: 32px; font-weight: bold; margin-right: 10px;">
+        +
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #0a0a0a;" class="ion-padding">
+  
+  <div style="padding-bottom: 30px;">
+    
+    <div *ngFor="let item of inventario"
+         style="background: #121212; border-radius: 12px; padding: 20px 15px; margin-bottom: 12px; border: 1px solid #1a1a1a;"
+         (click)="abrirModal(item)">
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+        <h3 style="color: #fff; font-weight: bold; font-size: 16px; margin: 0;">{{ item.nombre }}</h3>
+        
+        <div [ngStyle]="{'background': item.stock_actual > item.stock_minimo ? 'rgba(0, 255, 0, 0.1)' : 'rgba(255, 0, 0, 0.1)'}"
+             style="padding: 4px 8px; border-radius: 4px; display: flex; align-items: center;">
+             <span [ngStyle]="{'color': item.stock_actual > item.stock_minimo ? '#00FF00' : '#FF0000'}" style="font-size: 10px; font-weight: 900; letter-spacing: 0.5px;">
+               {{ item.stock_actual > item.stock_minimo ? '✅ ESTABLE' : '⚠️ BAJO' }}
+             </span>
+        </div>
+      </div>
+
+      <p style="color: #666; font-size: 11px; margin: 0 0 15px 0;">Mínimo requerido: {{ item.stock_minimo }} {{ item.unidad }}</p>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #222; padding-top: 15px;">
+        <p style="color: #888; font-size: 11px; font-weight: 900; margin: 0; letter-spacing: 0.5px;">STOCK EN ALMACÉN:</p>
+        
+        <div style="display: flex; align-items: baseline; gap: 5px;">
+          <span [ngStyle]="{'color': item.stock_actual > item.stock_minimo ? '#00FF00' : '#FF0000'}" style="font-size: 22px; font-weight: 900; line-height: 1;">
+            {{ item.stock_actual | number:'1.2-2' }}
+          </span>
+          <span style="color: #666; font-size: 11px; font-weight: bold; margin-bottom: 2px;">{{ item.unidad }}</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="isModalOpen = false">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar style="--background: #121212;">
+          <ion-title style="color: #d4af37; font-weight: bold; font-size: 14px;">{{ editandoId ? 'EDITAR STOCK' : 'NUEVO INSUMO' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isModalOpen = false" style="color: #fff; font-weight: bold;">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      
+      <ion-content style="--background: #0a0a0a;" class="ion-padding">
+        <ion-input [(ngModel)]="insumoActual.nombre" placeholder="Nombre (Ej. Pan de Hamburguesa)" style="background: #222; color: #fff; padding: 10px; border-radius: 10px; margin-bottom: 15px; font-weight: bold;"></ion-input>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <ion-input [(ngModel)]="insumoActual.stock_actual" type="number" placeholder="Stock Actual" style="background: #222; color: #00FF00; font-weight: bold; padding: 10px; border-radius: 10px; flex: 1;"></ion-input>
+          <ion-input [(ngModel)]="insumoActual.stock_minimo" type="number" placeholder="Alerta Mínima" style="background: #222; color: #ff4444; padding: 10px; border-radius: 10px; flex: 1;"></ion-input>
+        </div>
+        
+        <ion-input [(ngModel)]="insumoActual.unidad" placeholder="Unidad (und, kg, lt, saco)" style="background: #222; color: #fff; padding: 10px; border-radius: 10px; margin-bottom: 20px; text-transform: lowercase;"></ion-input>
+        
+        <ion-button expand="block" style="--background: #d4af37; color: #000; font-weight: 900; height: 50px; border-radius: 8px;" (click)="guardarInsumo()">
+          GUARDAR EN KARDEX
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

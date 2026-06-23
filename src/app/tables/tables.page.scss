@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;700;900&display=swap');
+
+.fondo-oscuro { 
+  --background: #0a0a0a; 
+}
+
+/* =========================================
+   LA MINI-CABECERA (Siempre visible arriba)
+   ========================================= */
+.toolbar-oscura {
+  --background: #0d1017;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  --min-height: 50px;
+}
+
+.mini-profile-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 15px;
+}
+
+.mini-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9df9f 0%, #d4af37 40%, #8c6012 80%, #f9df9f 100%);
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.mini-name {
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.mini-title {
+  color: #d4af37;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: right;
+  padding-right: 10px;
+}
+
+
+/* =========================================
+   LA CABECERA GIGANTE (Se oculta al bajar)
+   ========================================= */
+.luxury-centered-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; // Cambiamos de center a flex-start
+  padding: 10px 20px 20px;
+  background: transparent; /* Ahora el fondo lo da el ion-content */
+  width: 100%;
+  min-height: auto; // Deja que el contenido decida su tamaño
+}
+
+.avatar-ring-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9df9f 0%, #d4af37 40%, #8c6012 80%, #f9df9f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+  margin-bottom: 12px;
+}
+
+.avatar-inner-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #11151c;
+  color: #d4af37;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 36px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.user-fullname-centered {
+  color: #eaeaea;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.user-role-centered {
+  color: #888;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0 0 20px 0;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.view-title-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.view-main-title {
+  font-family: 'Cinzel', serif;
+  color: #d4af37;
+  font-size: 16px;
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+.title-ornament {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.title-ornament .line { width: 30px; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
+.title-ornament .diamond { color: #d4af37; font-size: 8px; }
+
+
+/* =========================================
+   RESTO DE LA PANTALLA Y GRILLA
+   ========================================= */
+.level-selector { display: flex; gap: 10px; margin-bottom: 20px; margin-top: 5px;}
+.btn-level { flex: 1; --border-radius: 8px; height: 45px; font-weight: 900; font-size: 12px; --background: #141414; --color: #fff; }
+.btn-level.active { --background: #d4af37; --color: #000; }
+
+.mesas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding-bottom: 20px; }
+.mesa-card { background: #141414; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 20px 10px; display: flex; flex-direction: column; align-items: center; height: 110px; }
+.mesa-card.ocupada { background: #2b1212; border: 1px solid #ff4444; }
+.mesa-icon { font-size: 24px; color: #d4af37; }
+.mesa-card.ocupada .mesa-icon { color: #ff4444; }
+.mesa-number { color: #fff; font-weight: 900; font-size: 24px; margin: 5px 0; }
+.status-label { color: #666; font-size: 10px; font-weight: bold; }
+.mozo-badge { background: rgba(255, 68, 68, 0.1); padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 700; color: #ff4444; }
+
+/* Modales Premium */
+.modal-content-dark { --background: #161616; }
+.mesa-modal-title { color: #d4af37; font-weight: 900; font-size: 24px; margin: 0; }
+.mozo-badge-modal { display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 68, 68, 0.15); padding: 5px 12px; border-radius: 8px; color: #ff4444; font-weight: 900; }
+.estado-cocina { color: #888; font-size: 11px; margin-top: 10px; font-weight: bold; }
+.orden-detalle { margin: 20px 0; }
+.detalle-label { color: #666; font-size: 10px; font-weight: 900; margin-bottom: 10px; }
+.item-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.item-name { color: #fff; font-weight: bold; }
+.qty { color: #d4af37; }
+.total-row-modal { border-top: 1px dashed #333; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; }
+.total-amount { color: #ff4444; font-weight: 900; font-size: 24px; }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.btn-premium { --border-radius: 8px; height: 50px; font-weight: 900; }
+.btn-edit { --background: #d4af37; --color: #000; }
+.btn-cobrar { --background: #00FF00; --color: #000; }
+.btn-close { --background: #333; --color: #fff; }
+
+ion-modal.modal-transparente { --background: transparent; }
+.modal-overlay { flex: 1; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; padding: 20px; width: 100%; height: 100%; backdrop-filter: blur(5px); }
+.modal-pago-box { background: #161616; width: 100%; border-radius: 16px; padding: 25px; border: 1px solid #5c247a; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.qr-title { color: #5c247a; font-weight: 900; font-size: 20px; text-align: center; margin: 0; letter-spacing: 1px; }
+.qr-subtitle { color: #00E676; text-align: center; margin-bottom: 20px; font-weight: 900; font-size: 14px; margin-top: 8px; }
+.qr-image-box { background: #fff; padding: 10px; border-radius: 16px; display: flex; justify-content: center; margin-bottom: 25px; }
+.qr-img { width: 220px; height: 220px; object-fit: contain; }
+.pay-btn { font-weight: 900; margin-bottom: 12px; height: 50px; --border-radius: 10px; letter-spacing: 1px; }
+.pay-btn.yape { --background: #5c247a; color: #fff; }
+.cancel-text { text-align: center; color: #888; font-weight: bold; font-size: 12px; margin-top: 15px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+.toast-mozo-premium {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+}

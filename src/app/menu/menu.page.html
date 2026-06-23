@@ -1,0 +1,188 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="toolbar-oscura">
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()" class="btn-volver-manual">
+        <ion-icon name="arrow-back" slot="start"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <div class="logo-wrapper">
+      <img src="assets/logo-elruedo.png" class="logo" />
+    </div>
+
+    <ion-buttons slot="end" class="cart-btn-wrapper" (click)="carritoVisible = true">
+      <div class="cart-icon-container">
+        <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+        <div *ngIf="cantidadTotalCarrito > 0" class="cart-badge-premium notranslate" translate="no">
+          {{ cantidadTotalCarrito }}
+        </div>
+      </div>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <div class="search-category-section">
+    <ion-searchbar [(ngModel)]="busqueda" placeholder="Buscar plato o bebida..." class="buscador-premium" mode="md"></ion-searchbar>
+    
+    <div class="categories-scroll">
+      <button *ngFor="let cat of categoriasDinamicas" 
+              class="cat-pill notranslate" translate="no" 
+              [class.active]="categoriaActual === cat" 
+              (click)="categoriaActual = cat">
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="fondo-oscuro ion-padding">
+  <div class="products-grid">
+    <div *ngFor="let item of productosAMostrar" class="product-card-premium" (click)="agregarAlCarrito(item)">
+      <div class="image-wrapper">
+        <img [src]="item.imagenUrl || 'assets/logo-elruedo.png'" class="product-img" />
+      </div>
+      <div class="product-info">
+        <h3 class="product-name notranslate" translate="no">{{ item.nombre }}</h3>
+        <div class="price-row">
+          <span *ngIf="item.precio_antiguo" class="old-price notranslate" translate="no">S/ {{ item.precio_antiguo | number:'1.2-2' }}</span>
+          <span class="current-price notranslate" translate="no">S/ {{ item.precio | number:'1.2-2' }}</span>
+        </div>
+      </div>
+      <div class="add-icon-mini"><ion-icon name="add"></ion-icon></div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border" *ngIf="tableNumber !== 'General' && tableNumber !== '?' && cantidadTotalCarrito > 0">
+  <div class="mini-cart-footer" (click)="carritoVisible = true">
+    <div class="mini-cart-left">
+      <div class="mini-qty-badge notranslate" translate="no">{{ cantidadTotalCarrito }}</div>
+      <span>Ver Carrito</span>
+    </div>
+    <div class="mini-cart-right notranslate" translate="no">
+      <span>S/ {{ total | number:'1.2-2' }}</span>
+    </div>
+  </div>
+</ion-footer>
+
+<ion-modal [isOpen]="carritoVisible" (didDismiss)="carritoVisible = false" [initialBreakpoint]="0.85" [breakpoints]="[0, 0.5, 0.85, 1]">
+  <ng-template>
+    
+    <ion-header class="ion-no-border">
+      <ion-toolbar style="--background: #161616; padding: 15px 20px 0;">
+        <div class="cart-header-modal" style="margin: 0; padding: 0; border: none;">
+          <div class="mesa-badge">
+            <ion-icon name="restaurant"></ion-icon>
+            <span class="notranslate" translate="no">MESA {{ tableNumber }}</span>
+          </div>
+          <ion-button fill="clear" style="color: #888; font-weight: bold;" (click)="carritoVisible = false">CERRAR</ion-button>
+        </div>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content style="--background: #161616;" class="ion-padding">
+      <input type="text" [(ngModel)]="nota" placeholder="Añadir nota a cocina (Sin ají, etc.)..." class="nota-input-premium">
+
+      <div class="cart-items-list" style="max-height: none; overflow: visible;">
+        <div *ngFor="let item of carrito" class="cart-item-row">
+          <div class="item-details">
+            <span class="item-name notranslate" translate="no">{{ item.nombre }}</span>
+            <span class="item-price-unit notranslate" translate="no">S/ {{ item.precio | number:'1.2-2' }} c/u</span>
+          </div>
+          
+          <div class="controls-wrapper">
+            <div class="qty-controls">
+              <button class="round-btn minus" (click)="modificarCantidad(item.id, -1)"><ion-icon name="remove"></ion-icon></button>
+              <span class="item-qty notranslate" translate="no">{{ item.cant }}</span>
+              <button class="round-btn plus" (click)="modificarCantidad(item.id, 1)"><ion-icon name="add"></ion-icon></button>
+            </div>
+            <span class="item-total notranslate" translate="no">S/ {{ (item.precio * item.cant) | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+    </ion-content>
+
+    <ion-footer class="ion-no-border" style="background: #161616; padding: 0 20px 20px;">
+      
+      <div class="total-row" style="margin-top: 0; padding-top: 15px;">
+        <span class="total-label">TOTAL ACUMULADO</span>
+        <span class="gran-total notranslate" translate="no">S/ {{ total | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="action-buttons-grid">
+        <ion-button class="btn-premium btn-anular" fill="outline" (click)="anularPedido()">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button class="btn-premium btn-ticket" fill="outline" (click)="ticketVisible = true">
+          <ion-icon name="receipt-outline" slot="start"></ion-icon> TICKET
+        </ion-button>
+        <ion-button class="btn-premium btn-enviar" (click)="enviarPedido()">
+          <ion-icon [name]="pedidoIdExistente ? 'sync' : 'send'" slot="start"></ion-icon> 
+          {{ pedidoIdExistente ? 'ACTUALIZAR' : 'ENVIAR' }}
+        </ion-button>
+        <ion-button class="btn-premium btn-cobrar" (click)="abrirModalPago()">
+          <ion-icon name="cash-outline" slot="start"></ion-icon> COBRAR
+        </ion-button>
+      </div>
+
+    </ion-footer>
+
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="ticketVisible" (didDismiss)="ticketVisible = false" class="modal-transparente">
+  <ng-template>
+    <div class="modal-overlay">
+      <div class="modal-paper-dark">
+        <h2 class="ticket-title">EL RUEDO</h2>
+        <p class="ticket-subtitle">RESTO - BAR</p>
+        <div class="ticket-info">
+          <div class="info-row"><span>MESA:</span> <span class="notranslate" translate="no">{{ tableNumber }}</span></div>
+          <div class="info-row"><span>MOZO:</span> <span class="notranslate" translate="no">{{ mozoNombre }}</span></div>
+        </div>
+        <div class="dashed-divider"></div>
+        <div class="ticket-items">
+          <div *ngFor="let item of carrito" class="ticket-item-row">
+            <span class="ticket-item-name notranslate" translate="no"><span class="ticket-qty">{{ item.cant }}x</span> {{ item.nombre }}</span>
+            <span class="ticket-item-price notranslate" translate="no">S/ {{ (item.precio * item.cant) | number:'1.2-2' }}</span>
+          </div>
+        </div>
+        <div class="dashed-divider"></div>
+        <div class="ticket-total-row">
+          <span>TOTAL A PAGAR</span>
+          <span class="total-monto notranslate" translate="no">S/ {{ total | number:'1.2-2' }}</span>
+        </div>
+        <ion-button expand="block" class="btn-listo-premium" (click)="ticketVisible = false">CERRAR TICKET</ion-button>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="modalPagoVisible" (didDismiss)="modalPagoVisible = false" class="modal-transparente">
+  <ng-template>
+    <div class="modal-overlay">
+      <div class="modal-pago-box">
+        <div *ngIf="!qrVisible">
+          <h2 class="pago-title">MÉTODO DE PAGO</h2>
+          <p class="pago-total">TOTAL A COBRAR: <span style="color: #00E676;" class="notranslate" translate="no">S/ {{ total | number:'1.2-2' }}</span></p>
+          <ion-button expand="block" class="pay-btn efectivo" (click)="procesarPago('Efectivo')">
+            <ion-icon name="cash-outline" slot="start"></ion-icon> EFECTIVO
+          </ion-button>
+          <ion-button expand="block" class="pay-btn yape" (click)="qrVisible = true">
+            <ion-icon name="phone-portrait-outline" slot="start"></ion-icon> YAPE / PLIN
+          </ion-button>
+          <ion-button expand="block" class="pay-btn pos" (click)="procesarPago('Tarjeta')">
+            <ion-icon name="card-outline" slot="start"></ion-icon> TARJETA (POS)
+          </ion-button>
+          <div class="cancel-text" (click)="modalPagoVisible = false; carritoVisible = true">CANCELAR Y VOLVER</div>
+        </div>
+        <div *ngIf="qrVisible">
+          <h2 class="qr-title">ESCANEAR YAPE</h2>
+          <p class="qr-subtitle">A nombre de: El Ruedo Restobar</p>
+          <div class="qr-image-box"><img src="assets/yape-qr.jpg" class="qr-img" alt="QR Yape" /></div>
+          <ion-button expand="block" class="pay-btn yape" (click)="procesarPago('Yape / Plin')">✅ CONFIRMAR PAGO</ion-button>
+          <div class="cancel-text" (click)="qrVisible = false">← Volver atrás</div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>

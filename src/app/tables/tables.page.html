@@ -1,0 +1,137 @@
+<ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="toolbar-oscura compact-header">
+    
+    <div slot="start" class="mini-profile-container">
+      <div class="mini-avatar notranslate" translate="no">{{ inicialUsuario }}</div>
+      <span class="mini-name notranslate" translate="no">{{ mozoNombre }}</span>
+    </div>
+
+    <ion-title class="mini-title">
+      {{ orderService.userData?.rol === 'admin' ? 'MONITOR' : 'MESAS' }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="fondo-oscuro ion-padding">
+
+  <ion-header collapse="condense" class="ion-no-border">
+    <ion-toolbar style="--background: transparent;">
+      
+      <ion-title size="large" style="position: absolute; opacity: 0; pointer-events: none; z-index: -1;">
+        Mesas
+      </ion-title>
+
+      <div class="luxury-centered-header">
+        <div class="avatar-ring-large">
+          <div class="avatar-inner-large notranslate" translate="no">{{ inicialUsuario }}</div>
+        </div>
+        
+        <h2 class="user-fullname-centered notranslate" translate="no">{{ mozoNombre }}</h2>
+        <p class="user-role-centered">{{ orderService.userData?.rol === 'admin' ? 'ADMINISTRADOR' : 'MOZO PROFESIONAL' }}</p>
+
+        <div class="view-title-wrapper">
+          <h1 class="view-main-title">
+            {{ orderService.userData?.rol === 'admin' ? 'MONITOR DE MESAS' : 'GESTIÓN DE MESAS' }}
+          </h1>
+          <div class="title-ornament">
+            <span class="line"></span><span class="diamond">♦</span><span class="line"></span>
+          </div>
+        </div>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="level-selector">
+    <ion-button expand="block" [class.active]="nivelActual === 1" class="btn-level" (click)="cambiarNivel(1)">
+      PRIMER PISO
+    </ion-button>
+    <ion-button expand="block" [class.active]="nivelActual === 2" class="btn-level" (click)="cambiarNivel(2)">
+      SEGUNDO PISO
+    </ion-button>
+  </div>
+
+  <div class="mesas-grid">
+    <div *ngFor="let mesa of mesasMostrar"
+         class="mesa-card"
+         [class.ocupada]="mesa.ocupada"
+         (click)="irAMesa(mesa)">
+
+      <ion-icon [name]="mesa.ocupada ? 'wine' : 'wine-outline'" class="mesa-icon"></ion-icon>
+      <h2 class="mesa-number">{{ mesa.numero }}</h2>
+      <span class="status-label">{{ mesa.ocupada ? 'OCUPADA' : 'LIBRE' }}</span>
+      
+      <div *ngIf="mesa.ocupada" class="mozo-badge">
+        <ion-icon name="person"></ion-icon>
+        <span>{{ mesa.mozo }}</span>
+      </div>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="isModalOpen = false" [initialBreakpoint]="0.85" [breakpoints]="[0, 0.5, 0.85, 1]">
+    <ng-template>
+      <ion-content class="modal-content-dark ion-padding">
+        <div *ngIf="mesaSeleccionada" class="ticket-container">
+          
+          <div class="ticket-header">
+            <h2 class="mesa-modal-title">MESA {{ mesaSeleccionada.numero }}</h2>
+            <div class="mozo-badge-modal">
+              <ion-icon name="person"></ion-icon>
+              <span>{{ mesaSeleccionada.mozo }}</span>
+            </div>
+            <p class="estado-cocina">
+              ESTADO: <span [style.color]="mesaSeleccionada.pedidoDetalle?.estado === 'listo' ? '#00FF00' : '#ffa500'">
+                {{ mesaSeleccionada.pedidoDetalle?.estado | uppercase }}
+              </span>
+            </p>
+          </div>
+
+          <div class="orden-detalle">
+            <p class="detalle-label">DETALLE DE ORDEN</p>
+            <div *ngFor="let item of mesaSeleccionada.pedidoDetalle?.items" class="item-row">
+              <span class="item-name"><span class="qty">{{ item.cant }}x</span> {{ item.nombre }}</span>
+              <span class="item-price">S/ {{ (item.precio * item.cant) | number:'1.2-2' }}</span>
+            </div>
+            <div *ngIf="mesaSeleccionada.pedidoDetalle?.nota" class="nota-box">
+              <span>📝 {{ mesaSeleccionada.pedidoDetalle.nota }}</span>
+            </div>
+          </div>
+
+          <div class="total-row-modal">
+            <span>TOTAL ACUMULADO</span>
+            <span class="total-amount">S/ {{ mesaSeleccionada.pedidoDetalle?.total | number:'1.2-2' }}</span>
+          </div>
+
+          <div class="modal-actions">
+            <ion-button expand="block" class="btn-premium btn-edit" (click)="modificarPedidoMozo()">
+              <ion-icon name="add-circle-outline" slot="start"></ion-icon> AGREGAR MÁS
+            </ion-button>
+            <ion-button expand="block" class="btn-premium btn-cobrar" (click)="cobrarPedidoMesaFast()">
+              <ion-icon name="cash-outline" slot="start"></ion-icon> COBRAR MESA
+            </ion-button>
+            <ion-button expand="block" class="btn-premium btn-close" (click)="isModalOpen = false">
+              CERRAR
+            </ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="isQrModalOpen" (didDismiss)="isQrModalOpen = false" class="modal-transparente">
+    <ng-template>
+      <div class="modal-overlay">
+        <div class="modal-pago-box">
+          <h2 class="qr-title">ESCANEAR YAPE / PLIN</h2>
+          <p class="qr-subtitle">Mesa {{ mesaSeleccionada?.numero }} - Total a cobrar: S/ {{ mesaSeleccionada?.pedidoDetalle?.total | number:'1.2-2' }}</p>
+          <div class="qr-image-box">
+            <img src="assets/qr-yape-plin.jpeg" class="qr-img" alt="QR Yape" />
+          </div>
+          <ion-button expand="block" class="pay-btn yape" (click)="confirmarPagoQr()">✅ CONFIRMAR PAGO</ion-button>
+          <div class="cancel-text" (click)="isQrModalOpen = false">← Cancelar y Volver</div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

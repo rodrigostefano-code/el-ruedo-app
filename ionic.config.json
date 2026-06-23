@@ -1,0 +1,7 @@
+{
+  "name": "ElRuedoIonic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

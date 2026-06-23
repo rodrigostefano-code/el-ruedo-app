@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;700;900&display=swap');
+
+ion-content {
+  --background: #0a0a0a;
+  --padding-bottom: 80px; 
+}
+
+/* =========================================
+   1. LA MINI-CABECERA (Siempre visible arriba)
+   ========================================= */
+.toolbar-oscura {
+  --background: #0d1017;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  --min-height: 50px;
+}
+
+.mini-profile-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 15px;
+}
+
+.mini-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9df9f 0%, #d4af37 40%, #8c6012 80%, #f9df9f 100%);
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.mini-name {
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.mini-title {
+  color: #d4af37;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* Botones Superiores Compactos */
+.btn-volver-slim { 
+  color: #d4af37; 
+  font-family: 'Montserrat', sans-serif; 
+  font-weight: bold; 
+  text-transform: none; 
+  margin-right: 5px; 
+}
+.btn-salir-slim {
+  color: #ff4444;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 10px;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 6px;
+  height: 28px;
+  margin-right: 10px;
+}
+
+/* =========================================
+   2. LA CABECERA GIGANTE (Se oculta al bajar)
+   ========================================= */
+.luxury-centered-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  padding: 10px 20px 20px;
+  background: transparent;
+  width: 100%;
+}
+
+.avatar-ring-large {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9df9f 0%, #d4af37 40%, #8c6012 80%, #f9df9f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+  margin-bottom: 15px;
+}
+
+.avatar-inner-large {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #11151c;
+  color: #d4af37;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 46px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.user-fullname-centered {
+  color: #eaeaea;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 5px 0;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.user-role-centered {
+  color: #888;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0 0 25px 0;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.view-title-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.view-main-title {
+  font-family: 'Cinzel', serif;
+  color: #d4af37;
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: 4px;
+}
+
+.title-ornament {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.title-ornament .line { width: 40px; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
+.title-ornament .diamond { color: #d4af37; font-size: 10px; }
+
+
+/* =========================================
+   EL RESTO DE TUS ESTILOS (Tarjetas, confidencialidad, etc)
+   ========================================= */
+.luxury-card-header { background: linear-gradient(145deg, #11151c 0%, #0d1017 100%); padding: 30px 20px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.2); align-items: center; display: flex; flex-direction: column; margin-bottom: 25px; margin-top: 10px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 2px 15px rgba(212, 175, 55, 0.05); }
+.label-subtitle { color: #888; font-size: 10px; font-weight: 900; letter-spacing: 2px; margin: 0 0 10px 0; text-transform: uppercase; font-family: 'Montserrat', sans-serif; }
+.total-amount { color: #d4af37; font-family: 'Cinzel', serif; font-weight: 900; font-size: 42px; margin: 0 0 25px 0; letter-spacing: -1px; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+.stats-row { display: flex; width: 100%; justify-content: center; align-items: center; margin-bottom: 20px; }
+.stat-box { text-align: center; width: 40%; }
+.stat-title { color: #666; font-size: 10px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 1px; font-family: 'Montserrat', sans-serif;}
+.stat-value { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 26px; margin: 4px 0 0 0; }
+.stat-divider { width: 1px; height: 35px; background: linear-gradient(to bottom, transparent, #d4af37, transparent); opacity: 0.5; }
+.star-dish-box { background-color: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.3); padding: 10px 20px; border-radius: 20px; display: flex; align-items: center; gap: 10px; }
+.star-icon { color: #d4af37; font-size: 16px; }
+.star-dish-text { color: #d4af37; font-weight: 900; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Montserrat', sans-serif;}
+
+.empty-container { text-align: center; margin-top: 40px; }
+.empty-text { color: #666; font-weight: bold; font-size: 14px; font-family: 'Montserrat', sans-serif; }
+.section-title { color: #d4af37; font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; margin: 25px 0 12px 5px; text-transform: uppercase; border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom: 5px; }
+.order-item-premium { background: #11151c; border-radius: 12px; padding: 18px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+.order-info { flex: 1; }
+.order-mesa { color: #fff; font-family: 'Cinzel', serif; font-weight: 700; font-size: 16px; margin: 0 0 6px 0; letter-spacing: 1px;}
+.order-time { color: #666; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.order-status-row { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif;}
+.status-badge { font-size: 9px; font-weight: 900; letter-spacing: 1px; padding: 3px 8px; border-radius: 4px; }
+.status-pagado { background: rgba(0, 255, 0, 0.1); color: #00E676; border: 1px solid rgba(0, 230, 118, 0.3); }
+.status-listo { background: rgba(255, 165, 0, 0.1); color: #FFA500; border: 1px solid rgba(255, 165, 0, 0.3); }
+.status-pendiente { background: rgba(255, 0, 0, 0.1); color: #ff4444; border: 1px solid rgba(255, 68, 68, 0.3); }
+.order-method { color: #888; font-size: 11px; font-weight: bold; }
+.order-actions { display: flex; align-items: center; gap: 15px; }
+.order-total { color: #d4af37; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; }
+.btn-delete-premium { --padding-start: 0; --padding-end: 0; margin: 0; width: 35px; height: 35px; background: rgba(255,0,0,0.1); border-radius: 8px; }
+.btn-delete-premium ion-icon { color: #ff4444; font-size: 18px; }
+
+/* CONFIDENCIALIDAD */
+.hidden-amount-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px dashed #666;
+  margin-bottom: 25px;
+  color: #888;
+  
+  .lock-icon { font-size: 20px; color: #666; }
+  span { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; letter-spacing: 2px; }
+}
+
+.section-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  margin: 25px 0 12px 0;
+  padding-bottom: 8px;
+
+  .section-title {
+    border-bottom: none; 
+    margin: 0 0 0 5px;
+    padding: 0;
+  }
+}
+
+.day-total-badge {
+  background: rgba(0, 230, 118, 0.1);
+  color: #00E676;
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 1px;
+}

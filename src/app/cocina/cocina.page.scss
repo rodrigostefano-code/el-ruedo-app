@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;700;900&display=swap');
+
+/* Fondo general de la cocina */
+.kitchen-fondo {
+  --background: #0a0a0a;
+}
+
+/* =========================================
+   CABECERA LIMPIA Y PREMIUM
+   ========================================= */
+.top-nav-bar {
+  background: #0d1017;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-ring-small {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9df9f 0%, #d4af37 40%, #8c6012 80%, #f9df9f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-inner-small {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #11151c;
+  color: #d4af37;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.user-role {
+  color: #888;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-salir-luxury {
+  color: #ff4444;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 6px;
+  height: 32px;
+  margin: 0;
+}
+
+/* =========================================
+   ESTADO VACÍO (Radar Animation)
+   ========================================= */
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  text-align: center;
+}
+
+.radar-circle {
+  width: 120px;
+  height: 120px;
+  background: rgba(212, 175, 55, 0.05);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px dashed #333;
+  margin-bottom: 25px;
+}
+
+.pulse-icon {
+  font-size: 60px;
+  color: #d4af37;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+.empty-title { color: #fff; font-weight: 900; font-size: 28px; margin: 0 0 10px 0; }
+.empty-subtitle { color: #666; font-size: 16px; font-weight: bold; }
+
+/* =========================================
+   GRILLA DE COMANDAS (KDS)
+   ========================================= */
+.kds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding-bottom: 50px;
+}
+
+.comanda-card {
+  background: #161616;
+  border-radius: 16px;
+  border-top: 5px solid #ff4444; 
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.comanda-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.mesa-badge {
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  font-size: 20px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  letter-spacing: 1px;
+}
+
+.time-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #888;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.comanda-nota {
+  background: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 14px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divider { border-bottom: 2px dashed #333; margin-bottom: 15px; }
+
+.comanda-items {
+  flex: 1; 
+  margin-bottom: 20px;
+}
+
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.item-qty {
+  color: #00E676;
+  font-weight: 900;
+  font-size: 22px;
+  min-width: 35px;
+}
+
+.item-name {
+  color: #fff;
+  font-weight: 900;
+  font-size: 20px; 
+  line-height: 1.2;
+}
+
+.btn-listo {
+  --background: #00E676;
+  color: #000;
+  font-weight: 900;
+  font-size: 16px;
+  height: 55px;
+  --border-radius: 10px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* 👇 NUEVO: Estilo para la etiqueta del mozo 👇 */
+.mozo-solicita-badge {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: -5px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  
+  ion-icon {
+    color: #d4af37; /* Dorado */
+    font-size: 18px;
+    margin-right: 6px;
+  }
+}
+
+/* Opcional: Ajustar la fuente del Toast */
+.toast-cocina-premium {
+  font-weight: 900;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 1px;
+}

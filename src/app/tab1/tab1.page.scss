@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@400;700;900&display=swap');
+
+/* 👇 TUS ESTILOS ACTUALES DE CAJA VAN AQUÍ ARRIBA 👇 */
+.fondo-oscuro { 
+  --background: #0a0a0a; 
+  /* AQUÍ BORRAMOS EL PADDING-TOP VIEJO QUE ESTORBABA */
+}
+
+.header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 0 20px; /* Dejamos esto en 0 porque global.scss ya hace el empuje de 55px */
+  margin-top: 0; 
+}
+.logo-image { width: 150px; height: 50px; object-fit: contain; }
+.logout-icon-btn { background-color: rgba(212, 175, 55, 0.05); padding: 8px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.2); display: flex; justify-content: center; align-items: center; }
+.icon-gold { color: #d4af37; font-size: 20px; }
+.icon-green { color: #00FF00; font-size: 20px; }
+.icon-blue { color: #3498db; font-size: 20px; }
+.icon-orange { color: #e67e22; font-size: 20px; }
+.subtitle { color: #888; font-size: 11px; letter-spacing: 2px; text-align: center; margin-bottom: 15px; font-weight: 700; }
+.loading-container { display: flex; justify-content: center; margin-top: 100px; }
+.scroll-content { padding: 0 15px; }
+.stats-horizontal-scroll { display: flex; overflow-x: auto; margin-bottom: 20px; padding-bottom: 10px; gap: 10px; scrollbar-width: none; }
+.stats-horizontal-scroll::-webkit-scrollbar { display: none; }
+.stat-mini-card { background-color: #121212; padding: 12px; border-radius: 12px; border: 1px solid #222; min-width: 125px; display: flex; flex-direction: column; align-items: center; }
+.stat-mini-label { color: #666; font-size: 10px; font-weight: bold; margin-top: 4px; margin-bottom: 2px; text-align: center; }
+.stat-mini-value { color: #fff; font-size: 12px; font-weight: 900; }
+.green-text { color: #00FF00; }
+.kpi-container { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.kpi-card { background-color: #141414; width: 48%; padding: 18px; border-radius: 16px; border: 1px solid #222; }
+.kpi-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.kpi-title { color: #888; font-size: 10px; font-weight: bold; letter-spacing: 0.5px; }
+.kpi-value { color: #fff; font-size: 18px; font-weight: 900; }
+.chart-card { background-color: #141414; padding: 15px; border-radius: 16px; border: 1px solid #222; margin-bottom: 20px; display: flex; flex-direction: column; }
+.chart-title { color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 1px; margin-bottom: 15px; margin-left: 5px; }
+.chart-wrapper { position: relative; height: 200px; width: 100%; }
+.info-box { display: flex; align-items: center; justify-content: center; padding: 15px; background-color: #111; border-radius: 10px; border: 1px solid #222; margin-bottom: 20px; }
+.info-icon { color: #888; font-size: 16px; margin-right: 6px; }
+.info-text { color: #555; font-size: 11px; text-align: center; font-weight: 500; }
+
+/* =========================================
+   NUEVOS ESTILOS DEL RANKING DE MOZOS
+   ========================================= */
+
+/* Segment Maestro */
+.segment-wrapper { margin-bottom: 20px; background: #121212; border-radius: 12px; padding: 4px; border: 1px solid #222; }
+.gold-segment { --background: transparent; }
+ion-segment-button { --color: #888; --color-checked: #000; --indicator-color: #d4af37; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 11px; letter-spacing: 1px; }
+
+/* Píldoras de Filtro de Tiempo */
+.time-filters-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; margin-bottom: 15px; }
+.time-filters-scroll::-webkit-scrollbar { display: none; }
+.time-pill { background: transparent; border: 1px solid #333; color: #888; border-radius: 20px; padding: 8px 16px; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap; transition: all 0.3s ease; }
+.time-pill.active { background: rgba(212, 175, 55, 0.1); border-color: #d4af37; color: #d4af37; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+
+/* Tarjeta del Rey (Top Performer) */
+.top-performer-card { background: linear-gradient(145deg, #161616 0%, #0d1017 100%); border-radius: 20px; padding: 25px 20px; display: flex; flex-direction: column; align-items: center; border: 2px solid rgba(212, 175, 55, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(212, 175, 55, 0.1); margin-bottom: 25px; position: relative; overflow: hidden; }
+.crown-icon { position: absolute; top: 15px; right: 20px; font-size: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); animation: float 3s ease-in-out infinite; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0px); } }
+
+.avatar-ring-ranking { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #f9df9f 0%, #d4af37 40%, #8c6012 80%, #f9df9f 100%); display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.5); margin-bottom: 12px; }
+.avatar-inner-ranking { width: 72px; height: 72px; border-radius: 50%; background: #11151c; color: #d4af37; display: flex; justify-content: center; align-items: center; font-family: 'Cinzel', serif; font-size: 36px; font-weight: 700; }
+.top-name { color: #fff; font-family: 'Cinzel', serif; font-weight: 900; font-size: 22px; margin: 0 0 4px 0; letter-spacing: 2px; text-transform: uppercase; }
+.top-subtitle { color: #888; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 2px; margin: 0 0 20px 0; }
+
+.top-stats-row { display: flex; width: 100%; justify-content: center; align-items: center; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 15px 0; border: 1px solid rgba(255,255,255,0.05); }
+.top-stat-box { text-align: center; width: 45%; display: flex; flex-direction: column; }
+.top-val { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px; margin-bottom: 4px; }
+.top-val.gold { color: #00E676; }
+.top-val.white { color: #fff; }
+.top-lbl { color: #666; font-size: 9px; font-weight: bold; letter-spacing: 1px; }
+.stat-divider-vertical { width: 1px; height: 40px; background: #333; }
+
+/* Leaderboard List */
+.leaderboard-title { color: #666; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 2px; margin: 0 0 15px 5px; }
+.leader-item { display: flex; align-items: center; background: #121212; padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #1a1a1a; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.leader-pos { color: #444; font-family: 'Cinzel', serif; font-weight: 900; font-size: 20px; width: 35px; }
+.leader-info { flex: 1; display: flex; flex-direction: column; }
+.leader-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+.leader-name { color: #eaeaea; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; text-transform: uppercase; }
+.leader-money { color: #d4af37; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; }
+
+/* Barras de progreso de Competencia */
+.progress-track { width: 100%; height: 6px; background: #222; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #8c6012 0%, #d4af37 100%); border-radius: 4px; transition: width 0.5s ease-in-out; }
+.leader-mesas { color: #888; font-size: 10px; font-weight: bold; }
+
+.empty-ranking { text-align: center; padding: 40px 20px; color: #666; font-family: 'Montserrat', sans-serif; }
+.empty-ranking ion-icon { font-size: 48px; margin-bottom: 10px; color: #444; }

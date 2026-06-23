@@ -1,0 +1,161 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #0a0a0a;">
+    
+    <ion-buttons slot="start">
+      <ion-button style="color: #d4af37; font-weight: bold; font-size: 14px; text-transform: none;">
+        <ion-icon name="arrow-back" slot="start"></ion-icon> Volver
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title style="color: #fff; font-weight: 900; font-size: 16px; text-align: center; letter-spacing: 1px;">CONTROL DE CARTA</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirModalNuevo()" style="--background: #d4af37; color: #000; font-weight: 900; font-size: 12px; border-radius: 6px; padding: 0 10px; height: 30px; margin-right: 10px;">
+        + NUEVO
+      </ion-button>
+    </ion-buttons>
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #0a0a0a;">
+  
+  <div style="padding: 15px;">
+    <ion-searchbar [(ngModel)]="busqueda" placeholder="Busca por nombre o categoría..." 
+                   style="--background: #1a1a1a; --color: #fff; --icon-color: #888; --border-radius: 10px; padding: 0;"></ion-searchbar>
+  </div>
+
+  <div style="background: #121212; border: 1px solid #d4af37; border-radius: 12px; margin: 0 15px 20px 15px; padding: 15px;">
+    <h3 style="color: #d4af37; font-size: 11px; font-weight: 900; text-align: center; margin-top: 0; margin-bottom: 15px; letter-spacing: 1px;">
+      ⚙️ MOTOR DE CAMPAÑAS DINÁMICAS
+    </h3>
+    
+    <div style="display: flex; overflow-x: auto; margin-bottom: 15px; gap: 8px;">
+      <ion-button size="small" style="--background: #222; --color: #fff; --border-radius: 20px; font-weight: bold; font-size: 10px; text-transform: none;" (click)="cargarCampanaRapida('Día de la Madre 🌹', 20)">Día de la Madre 🌹</ion-button>
+      <ion-button size="small" style="--background: #222; --color: #fff; --border-radius: 20px; font-weight: bold; font-size: 10px; text-transform: none;" (click)="cargarCampanaRapida('Fiestas Patrias 🇵🇪', 15)">Fiestas Patrias 🇵🇪</ion-button>
+      <ion-button size="small" style="--background: #222; --color: #fff; --border-radius: 20px; font-weight: bold; font-size: 10px; text-transform: none;" (click)="cargarCampanaRapida('Halloween 🎃', 15)">Halloween 🎃</ion-button>
+    </div>
+
+    <div style="display: flex; align-items: center; background: #1a1a1a; border-radius: 8px; margin-bottom: 10px; padding-right: 10px;">
+      <input type="text" [(ngModel)]="campanaNombre" placeholder="Nombre: Ej. Día de la Madre 🌹" 
+             style="flex: 1; background: transparent; color: #fff; border: none; padding: 12px; font-size: 12px; outline: none;">
+      <ion-icon *ngIf="campanaNombre.length > 0 || campanaPorcentaje > 0" name="close-circle" style="color: #ff4444; font-size: 20px; cursor: pointer;" (click)="limpiarCampana()"></ion-icon>
+    </div>
+    
+    <div style="display: flex; gap: 10px; margin-bottom: 15px; align-items: center;">
+      <input type="number" [(ngModel)]="campanaPorcentaje" placeholder="Dscto %" 
+             style="width: 35%; background: #1a1a1a; color: #00FF00; border: none; padding: 12px; border-radius: 8px; font-size: 12px; outline: none; font-weight: bold; text-align: center;">
+      
+      <select [(ngModel)]="campanaCategoria" 
+              style="flex: 1; background: #1a1a1a; color: #d4af37; border: 1px solid #333; padding: 12px; border-radius: 8px; font-size: 11px; outline: none; text-transform: uppercase; font-weight: bold;">
+        <option value="TODAS">APLICAR A TODA LA CARTA</option>
+        <option *ngFor="let cat of categoriasDisponibles" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <ion-button expand="block" style="--background: #00FF00; color: #000; font-weight: 900; flex: 1; --border-radius: 8px;" (click)="manejarCampana('APLICAR')">
+        <span class="notranslate" translate="no">APLICAR DSCTO</span>
+      </ion-button>
+      <ion-button expand="block" style="--background: #2b1212; color: #ff4444; font-weight: bold; flex: 1; --border-radius: 8px; border: 1px solid #ff4444;" (click)="manejarCampana('RESTAURAR')">
+        <span class="notranslate" translate="no">RESTAURAR CARTA</span>
+      </ion-button>
+    </div>
+  </div>
+
+  <p style="color: #888; font-weight: bold; font-size: 11px; margin-left: 20px; letter-spacing: 1px; text-transform: uppercase;">CARTA DEL LOCAL ({{productos.length}} platos)</p>
+
+  <ion-list style="background: transparent; padding: 0 15px;">
+    
+    <div *ngFor="let item of productos | filter:busqueda" 
+         style="background: #121212; border-radius: 12px; margin-bottom: 12px; display: flex; align-items: center; padding: 12px; border: 1px solid #1a1a1a;">
+      
+      <div style="width: 20px; height: 20px; border-radius: 50%; background: #fff; margin-right: 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);"></div>
+
+      <img [src]="item.imagenUrl || 'assets/logo-elruedo.png'" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover; margin-right: 12px; background: #000;" />
+      
+      <div style="flex: 1;">
+        <p style="color: #d4af37; font-size: 9px; font-weight: 900; margin: 0 0 2px 0; text-transform: uppercase;">{{ item.cat || 'OTROS' }}</p>
+        <h2 style="color: #fff; font-weight: bold; font-size: 14px; margin: 0 0 4px 0; line-height: 1.1;" class="notranslate" translate="no">{{ item.nombre }}</h2>
+        <p style="color: #00FF00; font-weight: 900; font-size: 16px; margin: 0;" class="notranslate" translate="no">S/ {{ item.precio | number:'1.2-2' }}</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <div style="display: flex; gap: 5px;">
+           <ion-button size="small" style="--background: #222; --border-radius: 6px; width: 35px; height: 30px; margin: 0;" (click)="editarProducto(item)">
+             <span style="font-size: 14px;">✏️</span>
+           </ion-button>
+           <ion-button size="small" style="--background: #3a1a1a; --border-radius: 6px; width: 35px; height: 30px; margin: 0;" (click)="borrarProducto(item.id)">
+             <span style="font-size: 14px;">🗑️</span>
+           </ion-button>
+        </div>
+      </div>
+
+    </div>
+
+  </ion-list>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()" class="modal-transparente">
+    <ng-template>
+      <div class="modal-overlay">
+        <div class="modal-content">
+          
+          <h2 style="color: #d4af37; font-weight: 900; font-size: 20px; text-align: center; margin-top: 0;">
+            {{ editandoId ? 'EDITAR PLATO' : 'NUEVO PLATO' }}
+          </h2>
+
+          <div style="margin-bottom: 20px; position: relative;">
+            <input type="file" id="filePicker" (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+            
+            <label for="filePicker" class="image-upload-container">
+              <div *ngIf="!imagenPreview" style="text-align: center; color: #888;">
+                <ion-icon name="camera-outline" style="font-size: 32px; color: #d4af37; margin-bottom: 5px;"></ion-icon>
+                <div style="font-weight: bold; font-size: 12px;">Toca para subir foto</div>
+              </div>
+              <img *ngIf="imagenPreview" [src]="imagenPreview" style="width: 100%; height: 100%; object-fit: cover;" />
+            </label>
+          </div>
+
+          <label style="color: #888; font-size: 10px; font-weight: bold;">NOMBRE DEL PLATO</label>
+          <input type="text" [(ngModel)]="nombrePlato" placeholder="Ej. Hamburguesa Clásica" 
+                 style="width: 100%; background: #222; color: #fff; border: none; padding: 12px; border-radius: 8px; margin-bottom: 15px; margin-top: 5px; outline: none;">
+
+          <div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-start;">
+            
+            <div style="flex: 1;">
+              <label style="color: #888; font-size: 10px; font-weight: bold;">PRECIO (S/)</label>
+              <input type="number" [(ngModel)]="precioPlato" placeholder="0.00" 
+                     style="width: 100%; background: #222; color: #fff; border: none; padding: 12px; border-radius: 8px; margin-top: 5px; outline: none;">
+            </div>
+            
+            <div style="flex: 1;">
+              <label style="color: #888; font-size: 10px; font-weight: bold;">CATEGORÍA</label>
+              
+              <select [(ngModel)]="categoriaSeleccionada" 
+                      style="width: 100%; background: #222; color: #fff; border: none; padding: 12px; border-radius: 8px; margin-top: 5px; outline: none; text-transform: uppercase;">
+                <option *ngFor="let cat of categoriasDisponibles" [value]="cat">{{ cat }}</option>
+                <option value="NUEVA">➕ CREAR NUEVA...</option>
+              </select>
+              
+              <input *ngIf="categoriaSeleccionada === 'NUEVA'" type="text" [(ngModel)]="nuevaCategoria" placeholder="Ej. POSTRES" 
+                     style="width: 100%; background: #222; color: #d4af37; border: 1px dashed #d4af37; padding: 12px; border-radius: 8px; margin-top: 8px; outline: none; text-transform: uppercase;">
+            </div>
+
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <ion-button expand="block" style="--background: #333; color: #fff; font-weight: bold; flex: 1; --border-radius: 8px;" (click)="cerrarModal()" [disabled]="guardando">
+              <span class="notranslate" translate="no">CANCELAR</span>
+            </ion-button>
+            <ion-button expand="block" style="--background: #d4af37; color: #000; font-weight: 900; flex: 1; --border-radius: 8px;" (click)="guardarProducto()" [disabled]="guardando">
+              <span *ngIf="!guardando" class="notranslate" translate="no">GUARDAR</span>
+              <ion-spinner *ngIf="guardando" name="dots"></ion-spinner>
+            </ion-button>
+          </div>
+
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

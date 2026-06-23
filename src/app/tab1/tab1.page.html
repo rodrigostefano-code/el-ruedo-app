@@ -1,0 +1,142 @@
+<ion-content class="fondo-oscuro">
+  
+  <div class="header">
+    <div style="width: 30px;"></div>
+    <img src="assets/logo-elruedo.png" class="logo-image" />
+    <button class="logout-icon-btn" (click)="handleLogout()">
+      <ion-icon name="log-out-outline" class="icon-gold"></ion-icon>
+    </button>
+  </div>
+  <p class="subtitle">PANEL DE CONTROL - SEDE COMAS</p>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner color="warning" name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="scroll-content">
+    
+    <div class="segment-wrapper">
+      <ion-segment [(ngModel)]="vistaActual" mode="ios" class="gold-segment" (ionChange)="cambiarVista($event)">
+        <ion-segment-button value="caja">
+          <ion-label>CAJA GLOBAL</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="ranking">
+          <ion-label>RANKING MOZOS</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div [style.display]="vistaActual === 'caja' ? 'block' : 'none'">
+      <div class="stats-horizontal-scroll">
+        <div class="stat-mini-card">
+          <ion-icon name="wallet-outline" class="icon-gold"></ion-icon>
+          <span class="stat-mini-label">Venta del Día</span>
+          <span class="stat-mini-value">S/ {{ ingresosHoy.toFixed(2) }}</span>
+        </div>
+        <div class="stat-mini-card">
+          <ion-icon name="trending-up-outline" class="icon-green"></ion-icon>
+          <span class="stat-mini-label">Ganancia Neta</span>
+          <span class="stat-mini-value green-text">S/ {{ gananciaNeta.toFixed(2) }}</span>
+        </div>
+        <div class="stat-mini-card">
+          <ion-icon name="checkmark-done-outline" class="icon-blue"></ion-icon>
+          <span class="stat-mini-label">Concretados</span>
+          <span class="stat-mini-value">{{ pedidosConcretados }} Pedidos</span>
+        </div>
+        <div class="stat-mini-card">
+          <ion-icon name="calculator-outline" class="icon-orange"></ion-icon>
+          <span class="stat-mini-label">Ticket Promedio</span>
+          <span class="stat-mini-value">S/ {{ ticketPromedio.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <div class="kpi-container">
+        <div class="kpi-card">
+          <div class="kpi-header-row">
+            <span class="kpi-title">TOTAL CAJA HOY</span>
+            <ion-icon name="cash-outline" class="icon-green kpi-icon"></ion-icon>
+          </div>
+          <span class="kpi-value">S/ {{ ingresosHoy.toFixed(2) }}</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header-row">
+            <span class="kpi-title">MESAS EN SERVICIO</span>
+            <ion-icon name="restaurant-outline" class="icon-gold kpi-icon"></ion-icon>
+          </div>
+          <span class="kpi-value">{{ mesasActivas }} Activas</span>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <span class="chart-title">RENDIMIENTO DE VENTAS DE LA SEMANA</span>
+        <div class="chart-wrapper">
+          <canvas #lineChart></canvas>
+        </div>
+      </div>
+      <div class="info-box">
+        <ion-icon name="information-circle-outline" class="info-icon"></ion-icon>
+        <span class="info-text">Los datos se actualizan en tiempo real.</span>
+      </div>
+    </div>
+
+    <div *ngIf="vistaActual === 'ranking'">
+      
+      <div class="time-filters-scroll">
+        <button class="time-pill" [class.active]="filtroTiempo === 'hoy'" (click)="cambiarFiltroTiempo('hoy')">HOY</button>
+        <button class="time-pill" [class.active]="filtroTiempo === 'semana'" (click)="cambiarFiltroTiempo('semana')">ESTA SEMANA</button>
+        <button class="time-pill" [class.active]="filtroTiempo === 'quincena'" (click)="cambiarFiltroTiempo('quincena')">15 DÍAS</button>
+        <button class="time-pill" [class.active]="filtroTiempo === 'mes'" (click)="cambiarFiltroTiempo('mes')">ESTE MES</button>
+      </div>
+
+      <div *ngIf="topMozo" class="top-performer-card" (click)="verDetalleMozo(topMozo.email)" style="cursor:pointer;">
+        <div class="crown-icon">👑</div>
+        <div class="avatar-ring-ranking">
+          <div class="avatar-inner-ranking notranslate" translate="no">{{ topMozo.inicial }}</div>
+        </div>
+        <h2 class="top-name notranslate" translate="no">{{ topMozo.nombre }}</h2>
+        <p class="top-subtitle">EMPLEADO DESTACADO</p>
+        
+        <div class="top-stats-row">
+          <div class="top-stat-box">
+            <span class="top-val gold">S/ {{ topMozo.totalVendido | number:'1.2-2' }}</span>
+            <label class="top-lbl">RECAUDADO</label>
+          </div>
+          <div class="stat-divider-vertical"></div>
+          <div class="top-stat-box">
+            <span class="top-val white">{{ topMozo.mesas }}</span>
+            <label class="top-lbl">MESAS ATENDIDAS</label>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!topMozo" class="empty-ranking">
+        <ion-icon name="sad-outline"></ion-icon>
+        <p>No hay ventas registradas en este periodo.</p>
+      </div>
+
+      <div class="leaderboard-list" *ngIf="rankingMozos.length > 0">
+        <h3 class="leaderboard-title">RESTO DEL EQUIPO</h3>
+        
+        <div class="leader-item" *ngFor="let mozo of rankingMozos; let i = index" (click)="verDetalleMozo(mozo.email)" style="cursor:pointer;">
+          <div class="leader-pos">#{{ i + 2 }}</div>
+          
+          <div class="leader-info">
+            <div class="leader-header">
+              <span class="leader-name notranslate" translate="no">{{ mozo.nombre }}</span>
+              <span class="leader-money">S/ {{ mozo.totalVendido | number:'1.2-2' }}</span>
+            </div>
+            
+            <div class="progress-track">
+              <div class="progress-fill" [style.width.%]="(mozo.totalVendido / topMozo.totalVendido) * 100"></div>
+            </div>
+            
+            <span class="leader-mesas">{{ mozo.mesas }} mesas atendidas</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="height: 40px;"></div>
+  </div>
+</ion-content>

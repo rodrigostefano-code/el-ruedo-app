@@ -1,0 +1,120 @@
+<ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="toolbar-oscura compact-header">
+    
+    <div slot="start" class="mini-profile-container" *ngIf="!isFromAdmin">
+      <div class="mini-avatar notranslate" translate="no">{{ orderService.getInicialUsuario() }}</div>
+      <span class="mini-name notranslate" translate="no">{{ orderService.userData?.nombre || 'MOZO' }}</span>
+    </div>
+
+    <ion-title class="mini-title" *ngIf="isFromAdmin">
+      REPORTE MOZO
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button *ngIf="isFromAdmin" (click)="goBack()" class="btn-volver-slim">
+        <ion-icon name="arrow-back" slot="start"></ion-icon> Volver
+      </ion-button>
+      
+      <ion-button *ngIf="!isFromAdmin" (click)="handleLogout()" class="btn-salir-slim">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon> Salir
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="fondo-oscuro ion-padding content-dark">
+  
+  <ion-header collapse="condense" class="ion-no-border">
+    <ion-toolbar style="--background: transparent;">
+      <div class="luxury-centered-header">
+        
+        <div class="avatar-ring-large" *ngIf="!isFromAdmin">
+          <div class="avatar-inner-large notranslate" translate="no">{{ orderService.getInicialUsuario() }}</div>
+        </div>
+        
+        <h2 class="user-fullname-centered notranslate" translate="no" *ngIf="!isFromAdmin">{{ orderService.userData?.nombre || 'MOZO' }}</h2>
+        <p class="user-role-centered" *ngIf="!isFromAdmin">{{ orderService.userData?.rol === 'admin' ? 'ADMINISTRADOR' : 'MOZO PROFESIONAL' }}</p>
+
+        <div class="view-title-wrapper">
+          <h1 class="view-main-title">
+            {{ isFromAdmin ? 'REPORTE VENTAS' : 'MI PERFIL' }}
+          </h1>
+          <div class="title-ornament">
+            <span class="line"></span><span class="diamond">♦</span><span class="line"></span>
+          </div>
+        </div>
+
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="luxury-card-header">
+    <p class="label-subtitle">
+      {{ isFromAdmin || orderService.userData?.rol === 'admin' ? 'INGRESOS GENERADOS' : 'TU DESEMPEÑO' }}
+    </p>
+    
+    <h2 class="total-amount" *ngIf="orderService.userData?.rol === 'admin'">
+      S/ {{ totalDinero | number:'1.2-2' }}
+    </h2>
+
+    <div class="hidden-amount-box" *ngIf="orderService.userData?.rol !== 'admin'">
+      <ion-icon name="lock-closed" class="lock-icon"></ion-icon>
+      <span>MONTO RESERVADO</span>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <p class="stat-title">Mesas Hoy</p>
+        <p class="stat-value">{{ pedidosHoy }}</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-box">
+        <p class="stat-title">Histórico</p>
+        <p class="stat-value">{{ totalPedidos }}</p>
+      </div>
+    </div>
+    <div class="star-dish-box">
+      <ion-icon name="star" class="star-icon"></ion-icon>
+      <span class="star-dish-text">Plato Estrella: {{ platoEstrella }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="pedidosAgrupados.length === 0" class="empty-container">
+    <p class="empty-text">Aún no tienes ventas registradas.</p>
+  </div>
+
+  <div *ngFor="let grupo of pedidosAgrupados">
+    
+    <div class="section-header-flex">
+      <h3 class="section-title">{{ grupo.title }}</h3>
+      <div class="day-total-badge" *ngIf="orderService.userData?.rol === 'admin'">
+        Total Día: S/ {{ grupo.totalDia | number:'1.2-2' }}
+      </div>
+    </div>
+
+    <div *ngFor="let item of grupo.data" class="order-item-premium">
+      <div class="order-info">
+        <h4 class="order-mesa">Mesa {{ item.mesa }} <span class="order-time">- {{ item.hora }}</span></h4>
+        <div class="order-status-row">
+          <span class="status-badge" 
+                [ngClass]="{
+                  'status-pagado': item.estado === 'pagado',
+                  'status-listo': item.estado === 'listo',
+                  'status-pendiente': item.estado === 'pendiente'
+                }">
+            {{ item.estado === 'pagado' ? 'FINALIZADO' : (item.estado === 'listo' ? 'LISTO' : 'PENDIENTE') }}
+          </span>
+          <span *ngIf="item.metodoPago" class="order-method">• {{ item.metodoPago }}</span>
+        </div>
+      </div>
+      <div class="order-actions">
+        <span class="order-total">S/ {{ item.total | number:'1.2-2' }}</span>
+        
+        <ion-button *ngIf="orderService.userData?.rol === 'admin'" fill="clear" class="btn-delete-premium" (click)="eliminarVentaDelMozo(item.id, item.mesa)">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

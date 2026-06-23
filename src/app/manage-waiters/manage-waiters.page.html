@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="toolbar-oscura">
+    <ion-title class="texto-dorado">PERSONAL ACTIVO</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo-oscuro ion-padding">
+  
+  <div class="user-list">
+    <div class="user-item" *ngFor="let item of personal">
+      <div class="user-info">
+        <div class="name-row">
+          <span class="user-name">{{ item.nombre || item.id }}</span>
+          <div class="badge-rol" [ngClass]="item.rol">
+            {{ item.rol | uppercase }}
+          </div>
+        </div>
+        <span class="user-email">{{ item.id }}</span>
+      </div>
+
+      <ion-button fill="clear" class="delete-btn" (click)="handleDeleteStaff(item.id, item.nombre)">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div style="height: 80px;"></div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="fab-dorado" (click)="modalVisible = true">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal [isOpen]="modalVisible" (didDismiss)="cerrarModal()" class="modal-transparente">
+    <ng-template>
+      <div class="modal-overlay">
+        <div class="modal-content">
+          <h2 class="modal-title notranslate" translate="no">Nuevo Empleado</h2>
+          
+          <p class="input-label">Selecciona el cargo:</p>
+          <div class="role-container">
+            <button class="role-btn mozo" [class.active]="nuevoRol === 'mozo'" (click)="nuevoRol = 'mozo'">
+              🧑‍🍳 Mozo
+            </button>
+            <button class="role-btn cocina" [class.active]="nuevoRol === 'cocina'" (click)="nuevoRol = 'cocina'">
+              👨‍🍳 Cocina
+            </button>
+          </div>
+
+          <input type="text" class="custom-input" placeholder="Nombre completo" [(ngModel)]="nombre" />
+          <input type="email" class="custom-input" placeholder="Correo electrónico" [(ngModel)]="email" />
+          <input type="password" class="custom-input" placeholder="Contraseña (mín. 6)" [(ngModel)]="password" />
+
+          <div class="modal-buttons">
+            <button class="btn-cancel" (click)="cerrarModal()">Cancelar</button>
+            <button class="btn-save" (click)="handleAddStaff()">Guardar</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>
